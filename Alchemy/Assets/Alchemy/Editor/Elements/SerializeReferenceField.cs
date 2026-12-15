@@ -71,7 +71,7 @@ namespace Alchemy.Editor.Elements
                             !t.IsAbstract &&
                             !t.IsGenericType &&
                             !typeof(UnityEngine.Object).IsAssignableFrom(t) &&
-                            t.IsSerializable
+                            Attribute.IsDefined(t, typeof(SerializableAttribute), true)
                         ),
                         MaxTypePopupLineCount,
                         new AdvancedDropdownState()
