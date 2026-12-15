@@ -346,15 +346,15 @@ namespace Alchemy.Editor
             if (evt.keyCode == KeyCode.Escape) { Close(); evt.StopPropagation(); }
             else if (evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
             {
-                evt.PreventDefault();
                 evt.StopPropagation();
+                (evt.currentTarget as VisualElement)?.focusController?.IgnoreEvent(evt);
                 if (session.Multiple && (evt.ctrlKey || evt.commandKey)) Apply();
                 else if (list.selectedIndex >= 0 && list.selectedIndex < visible.Count) Choose(visible[list.selectedIndex]);
             }
             else if (evt.keyCode == KeyCode.DownArrow && search != null && search.Contains(evt.target as VisualElement))
             {
-                evt.PreventDefault();
                 evt.StopPropagation();
+                (evt.currentTarget as VisualElement)?.focusController?.IgnoreEvent(evt);
                 list.Focus();
                 if (visible.Count > 0) list.SetSelection(0);
             }

@@ -1,18 +1,15 @@
 using System.Linq;
 using Alchemy.Hierarchy;
 using UnityEditor;
-using UnityEditor.Build;
-using UnityEditor.Build.Reporting;
+using UnityEditor.Build.Content;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Alchemy.Editor
 {
-    public sealed class HierarchyObjectProcessor : IProcessSceneWithReport
+    public sealed class HierarchyObjectProcessor : AssetPostprocessor
     {
-        public int callbackOrder => 0;
-
-        public void OnProcessScene(Scene scene, BuildReport report)
+        public void OnProcessScene(Scene scene, SceneImportContext sceneContext)
         {
             var settings = AlchemySettings.GetOrCreateSettings();
 
